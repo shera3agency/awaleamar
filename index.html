@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطة التحول الرقمي - أول إعمار للتجارة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sea-blue: #004d7a;
+            --turquoise: #008b8b;
+            --dark-bg: #0b1a2a;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--sea-blue) 50%, var(--turquoise) 100%);
+            background-attachment: fixed;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        
+        /*Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.05); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.6)); }
+            50% { filter: drop-shadow(0 0 25px rgba(0, 255, 255, 1)); }
+        }
+
+        @keyframes rotateSquare {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* Motion Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-item {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.5s ease-out;
+        }
+
+        .stagger-item.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .animated-logo {
+            animation: rotateSquare 4s ease-in-out infinite;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .watermark {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 9999;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 10px;
+            animation: float 4s ease-in-out infinite, glow 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+        
+        .watermark:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .content-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--turquoise);
+        }
+
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            background-color: #25d366;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 15px 35px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(37, 211, 102, 0.6);
+        }
+
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--turquoise);
+            border-radius: 2px;
+        }
+
+        .header-badge {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: #22d3ee;
+            padding: 6px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--dark-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--sea-blue); border-radius: 10px; border: 2px solid var(--dark-bg); }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Watermark -->
+    <a href="https://shera3agency.com/" target="_blank" class="watermark" title="Visit Shera3 Agency">
+        <img src="https://i.ibb.co/xKLT4Bgd/file.jpg" alt="Shera3 Logo" class="w-full h-full object-cover rounded-md">
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://api.whatsapp.com/send/?phone=966552809979&text&type=phone_number&app_absent=0" target="_blank" class="whatsapp-btn">
+        <span>تواصل معنا عبر واتساب</span>
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <!-- Header Section -->
+    <header class="pt-24 pb-16 px-6 text-center">
+        <div class="container mx-auto">
+            <div class="mb-8 flex justify-center reveal">
+                <img src="https://i.ibb.co/xKLT4Bgd/file.jpg" alt="Shera3 Logo" class="w-32 h-32 animated-logo shadow-2xl border-4 border-cyan-400">
+            </div>
+            
+            <div class="header-badge reveal" style="transition-delay: 200ms;">خطة التحول الرقمي الاستراتيجية</div>
+            
+            <div class="max-w-4xl mx-auto reveal" style="transition-delay: 400ms;">
+                <h1 class="text-3xl md:text-5xl font-black mb-4 text-white leading-tight">
+                    إنشاء متجر إلكتروني احترافي 
+                    <span class="block text-cyan-400 text-2xl md:text-4xl mt-2 font-bold italic">وخطة تسويق رقمي متكاملة</span>
+                </h1>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-6 mt-12 reveal" style="transition-delay: 600ms;">
+                <div class="bg-white/5 backdrop-blur-xl px-8 py-4 rounded-3xl border border-white/10">
+                    <span class="block text-xs text-cyan-400 uppercase font-bold mb-1 tracking-widest">موجه إلى</span>
+                    <span class="text-lg font-bold">شركة أول إعمار للتجارة</span>
+                </div>
+                <div class="bg-white/5 backdrop-blur-xl px-8 py-4 rounded-3xl border border-white/10">
+                    <span class="block text-xs text-cyan-400 uppercase font-bold mb-1 tracking-widest">مقدم من</span>
+                    <span class="text-lg font-bold">شركة شراع للتسويق الرقمي</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 pb-32 space-y-24 max-w-6xl">
+        
+        <!-- Introduction -->
+        <section class="content-card p-10 md:p-14 reveal">
+            <h2 class="section-title text-3xl font-bold text-cyan-400">مقدمة</h2>
+            <p class="text-xl leading-relaxed text-slate-200">
+                تتشرف شركة شراع للتسويق الرقمي بتقديم هذه الخطة المتكاملة لإنشاء متجر إلكتروني احترافي وتطبيق استراتيجية تسويق رقمي شاملة لصالح شركة أول إعمار للتجارة، بما يتوافق مع حجم أعمال الشركة وطبيعة السوق السعودي، ويهدف إلى تعزيز المبيعات، رفع الكفاءة التشغيلية، وبناء حضور رقمي قوي ومستدام.
+            </p>
+        </section>
+
+        <!-- Section 1: Analysis -->
+        <section class="space-y-12 reveal">
+            <h2 class="text-4xl font-black text-center text-white">أولاً: تحليل الوضع الحالي للموقع</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Activity Info -->
+                <div class="content-card p-10 stagger-item">
+                    <h3 class="section-title text-2xl font-bold text-cyan-400">نبذة عن النشاط</h3>
+                    <p class="text-slate-300 mb-6">شركة أول إعمار للتجارة تعمل في مجال بيع وتوريد:</p>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="flex items-center gap-4 bg-white/5 p-4 rounded-2xl transition-all hover:bg-white/10">
+                            <span class="text-2xl">🚿</span> <span class="font-bold">المواد الصحية</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white/5 p-4 rounded-2xl transition-all hover:bg-white/10">
+                            <span class="text-2xl">⚡</span> <span class="font-bold">الأدوات الكهربائية</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white/5 p-4 rounded-2xl transition-all hover:bg-white/10">
+                            <span class="text-2xl">🔧</span> <span class="font-bold">مستلزمات السباكة</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white/5 p-4 rounded-2xl transition-all hover:bg-white/10">
+                            <span class="text-2xl">🔥</span> <span class="font-bold">السخانات والمضخات</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white/5 p-4 rounded-2xl transition-all hover:bg-white/10">
+                            <span class="text-2xl">🏗️</span> <span class="font-bold">العدد والأدوات ومواد البناء</span>
+                        </div>
+                    </div>
+                    <p class="mt-8 text-sm text-cyan-200 font-semibold border-r-2 border-cyan-400 pr-3">تخدم الشركة قطاع الأفراد والمشاريع داخل المملكة العربية السعودية، مع خبرة طويلة في السوق.</p>
+                </div>
+
+                <!-- Challenges -->
+                <div class="content-card p-10 border-red-500/20 stagger-item" style="transition-delay: 200ms;">
+                    <h3 class="section-title text-2xl font-bold text-red-400">التحديات الحالية للموقع</h3>
+                    <ul class="space-y-6">
+                        <li class="flex gap-4 group">
+                            <span class="text-red-400 font-bold transition-transform group-hover:scale-125">●</span>
+                            <span class="text-slate-200">الموقع الحالي تعريفي فقط ولا يعمل كنظام تجارة إلكترونية متكامل.</span>
+                        </li>
+                        <li class="flex gap-4 group">
+                            <span class="text-red-400 font-bold transition-transform group-hover:scale-125">●</span>
+                            <span class="text-slate-200">عدم وجود نظام عرض منتجات احترافي (تفاصيل – أسعار – تصنيفات واضحة).</span>
+                        </li>
+                        <li class="flex gap-4 group">
+                            <span class="text-red-400 font-bold transition-transform group-hover:scale-125">●</span>
+                            <span class="text-slate-200">غياب سلة الشراء، بوابات الدفع، وإدارة الطلبات.</span>
+                        </li>
+                        <li class="flex gap-4 group">
+                            <span class="text-red-400 font-bold transition-transform group-hover:scale-125">●</span>
+                            <span class="text-slate-200">تجربة مستخدم وتصميم غير مناسبين لحجم المنتجات وتنوعها.</span>
+                        </li>
+                        <li class="flex gap-4 group">
+                            <span class="text-red-400 font-bold transition-transform group-hover:scale-125">●</span>
+                            <span class="text-slate-200">ضعف تهيئة الموقع لمحركات البحث (SEO).</span>
+                        </li>
+                        <li class="flex gap-4 group">
+                            <span class="text-red-400 font-bold transition-transform group-hover:scale-125">●</span>
+                            <span class="text-slate-200">عدم استغلال القنوات الرقمية بالشكل الذي يحقق مبيعات مباشرة.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Store Plan -->
+        <section class="space-y-12 reveal">
+            <h2 class="text-4xl font-black text-center text-white">ثانياً: خطة إنشاء متجر إلكتروني احترافي</h2>
+            
+            <div class="space-y-10">
+                <!-- Phase 1 -->
+                <div class="content-card p-10 border-r-4 border-cyan-500 stagger-item">
+                    <h3 class="text-2xl font-bold text-cyan-400 mb-6">المرحلة الأولى: التخطيط والتحليل</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <ul class="space-y-3 text-slate-300">
+                            <li class="flex items-center gap-3"><span class="text-cyan-400">✔</span> فهم أنواع المنتجات وتصنيفات الجملة والقطاعي.</li>
+                            <li class="flex items-center gap-3"><span class="text-cyan-400">✔</span> تحديد آلية التسعير وإدارة المخزون.</li>
+                        </ul>
+                        <ul class="space-y-3 text-slate-300">
+                            <li class="flex items-center gap-3"><span class="text-cyan-400">✔</span> وضع سياسات الشحن والاسترجاع.</li>
+                            <li class="flex items-center gap-3"><span class="text-cyan-400">✔</span> إعداد Site Map واختيار المنصة الأنسب.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="content-card p-10 border-r-4 border-blue-500 stagger-item" style="transition-delay: 150ms;">
+                    <h3 class="text-2xl font-bold text-blue-400 mb-6">المرحلة الثانية: التصميم والتطوير</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="p-4 bg-white/5 rounded-2xl hover:bg-white/10 transition-colors">
+                            <h4 class="font-bold text-white mb-4">المنصات والبنية</h4>
+                            <div class="space-y-2 text-sm text-slate-400">
+                                <p>• Shopify Plus أو WooCommerce.</p>
+                                <p>• استضافة AWS أو Google Cloud.</p>
+                                <p>• نظام حماية SSL متكامل.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-white/5 rounded-2xl hover:bg-white/10 transition-colors">
+                            <h4 class="font-bold text-white mb-4">مواصفات المتجر</h4>
+                            <div class="space-y-2 text-sm text-slate-400">
+                                <p>• تصميم متوافق مع الهواتف الذكية.</p>
+                                <p>• صفحات منتج تشمل SKU وضمان.</p>
+                                <p>• سلة شراء ونظام Checkout مرن.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-white/5 rounded-2xl hover:bg-white/10 transition-colors">
+                            <h4 class="font-bold text-white mb-4">الدفع والشحن</h4>
+                            <div class="space-y-2 text-sm text-slate-400">
+                                <p>• Mada, Apple Pay, STC Pay, Tap.</p>
+                                <p>• الربط مع Aramex وشركات الشحن.</p>
+                                <p>• تتبع الطلبات وإشعارات SMS.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 & 4 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="content-card p-8 bg-green-500/5 border-green-500/20 stagger-item" style="transition-delay: 300ms;">
+                        <h3 class="text-xl font-bold text-green-400 mb-4">المرحلة الثالثة: الاختبار والإطلاق</h3>
+                        <p class="text-slate-400 text-sm">اختبار شامل لتجربة المستخدم، سرعة الموقع، ومراجعة عمليات الدفع قبل الإطلاق الرسمي.</p>
+                    </div>
+                    <div class="content-card p-8 bg-orange-500/5 border-orange-500/20 stagger-item" style="transition-delay: 450ms;">
+                        <h3 class="text-xl font-bold text-orange-400 mb-4">المرحلة الرابعة: الدعم والتشغيل</h3>
+                        <p class="text-slate-400 text-sm">صيانة دورية، تحديث المنتجات والمحتوى، وتقديم تقارير أداء شهرية مفصلة.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Marketing -->
+        <section class="space-y-16 reveal">
+            <h2 class="text-4xl font-black text-center text-white">ثالثاً: الخطة التسويقية الرقمية</h2>
+            
+            <!-- SEO Strategy -->
+            <div class="content-card p-10 stagger-item">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-12 h-12 bg-cyan-500/20 rounded-2xl flex items-center justify-center text-2xl transition-transform hover:rotate-12">🔍</div>
+                    <h3 class="text-3xl font-bold text-white">1. استراتيجية تحسين محركات البحث (SEO)</h3>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    <div>
+                        <h4 class="font-bold text-cyan-400 mb-4">الأهداف الاستراتيجية:</h4>
+                        <ul class="space-y-3 text-sm text-slate-300">
+                            <li class="flex items-center gap-2">● بناء حضور قوي ومستدام في نتائج البحث داخل المملكة.</li>
+                            <li class="flex items-center gap-2">● جذب عملاء بنية شراء فعلية (B2B & B2C).</li>
+                            <li class="flex items-center gap-2">● دعم نمو المبيعات على المدى المتوسط والطويل.</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="bg-white/5 p-6 rounded-2xl border border-white/5">
+                            <h5 class="font-bold text-white mb-4">محاور التنفيذ:</h5>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs text-slate-400 leading-relaxed">
+                                <div class="p-3 bg-white/5 rounded-xl"><strong class="text-cyan-400 block mb-1">On-Page SEO:</strong> هيكلة عناوين، تحسين سرعة التحميل، وصف Alt للصور.</div>
+                                <div class="p-3 bg-white/5 rounded-xl"><strong class="text-cyan-400 block mb-1">تهيئة المحتوى:</strong> استهداف كلمات مفتاحية لمواد البناء والسباكة والكهرباء.</div>
+                                <div class="p-3 bg-white/5 rounded-xl"><strong class="text-cyan-400 block mb-1">المدونة:</strong> مقالات تعليمية مثل "دليل اختيار الأدوات الصحية".</div>
+                                <div class="p-3 bg-white/5 rounded-xl"><strong class="text-cyan-400 block mb-1">Local SEO:</strong> الظهور في البحث المحلي للمدن السعودية.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Media -->
+            <div class="content-card p-10 stagger-item" style="transition-delay: 200ms;">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-12 h-12 bg-pink-500/20 rounded-2xl flex items-center justify-center text-2xl transition-transform hover:rotate-12">📱</div>
+                    <h3 class="text-3xl font-bold text-white">2. استراتيجية التسويق عبر منصات التواصل</h3>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                    <div class="bg-white/5 p-5 rounded-2xl text-center border border-white/10 hover:border-pink-500/50 transition-colors"><span class="block font-bold">Instagram</span></div>
+                    <div class="bg-white/5 p-5 rounded-2xl text-center border border-white/10 hover:border-pink-500/50 transition-colors"><span class="block font-bold">TikTok</span></div>
+                    <div class="bg-white/5 p-5 rounded-2xl text-center border border-white/10 hover:border-pink-500/50 transition-colors"><span class="block font-bold">LinkedIn</span></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="p-6 border border-white/10 rounded-3xl transition-all hover:bg-white/5">
+                        <h5 class="font-bold text-cyan-400 mb-3">محتوى تعريفي</h5>
+                        <p class="text-xs text-slate-400 leading-relaxed">التعريف بالشركة وتاريخها وخبرتها في السوق وإبراز قوة وتنوع الكتالوج.</p>
+                    </div>
+                    <div class="p-6 border border-white/10 rounded-3xl transition-all hover:bg-white/5">
+                        <h5 class="font-bold text-cyan-400 mb-3">محتوى تعليمي</h5>
+                        <p class="text-xs text-slate-400 leading-relaxed">شرح استخدام المنتجات وتقديم نصائح فنية في مجال البناء والتجهيزات.</p>
+                    </div>
+                    <div class="p-6 border border-white/10 rounded-3xl transition-all hover:bg-white/5">
+                        <h5 class="font-bold text-cyan-400 mb-3">محتوى تجاري</h5>
+                        <p class="text-xs text-slate-400 leading-relaxed">عروض موسمية وتسليط الضوء على حلول المشاريع المتكاملة والمنتجات المميزة.</p>
+                    </div>
+                    <div class="p-6 border border-white/10 rounded-3xl transition-all hover:bg-white/5">
+                        <h5 class="font-bold text-cyan-400 mb-3">محتوى ثقة</h5>
+                        <p class="text-xs text-slate-400 leading-relaxed">إبراز أعمال سابقة وعرض تجارب وآراء العملاء الحقيقية لبناء المصداقية.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paid Ads -->
+            <div class="content-card p-10 bg-yellow-500/5 stagger-item" style="transition-delay: 400ms;">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-12 h-12 bg-yellow-500/20 rounded-2xl flex items-center justify-center text-2xl transition-transform hover:rotate-12">🚀</div>
+                    <h3 class="text-3xl font-bold text-white">3. الحملات الإعلانية الرقمية</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-sm">
+                    <div class="space-y-4 p-4 rounded-2xl bg-white/5">
+                        <h4 class="font-black text-yellow-400 uppercase tracking-widest">Google Ads</h4>
+                        <p class="text-slate-400 leading-relaxed">حملات بحث نية الشراء وحملات تسوق إلكتروني لعرض المنتجات مباشرة للمهتمين.</p>
+                    </div>
+                    <div class="space-y-4 p-4 rounded-2xl bg-white/5">
+                        <h4 class="font-black text-yellow-400 uppercase tracking-widest">Instagram Ads</h4>
+                        <p class="text-slate-400 leading-relaxed">حملات عرض المنتجات الموجهة بصرياً وإعادة استهداف الزوار لإتمام عمليات الشراء.</p>
+                    </div>
+                    <div class="space-y-4 p-4 rounded-2xl bg-white/5">
+                        <h4 class="font-black text-yellow-400 uppercase tracking-widest">TikTok Ads</h4>
+                        <p class="text-slate-400 leading-relaxed">فيديوهات قصيرة جذابة لزيادة الوعي بالعلامة التجارية وتنشيط العروض المباشرة.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Goals -->
+        <section class="content-card p-12 text-center reveal">
+            <h2 class="text-4xl font-black text-cyan-400 mb-12">رابعاً: أهداف الخطة</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/5 transition-all hover:scale-105 hover:bg-white/10">
+                    <span class="text-4xl block mb-4">💎</span>
+                    <span class="text-sm font-bold block">متجر قوي وقابل للتوسع</span>
+                </div>
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/5 transition-all hover:scale-105 hover:bg-white/10">
+                    <span class="text-4xl block mb-4">📈</span>
+                    <span class="text-sm font-bold block">زيادة المبيعات الرقمية</span>
+                </div>
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/5 transition-all hover:scale-105 hover:bg-white/10">
+                    <span class="text-4xl block mb-4">🎯</span>
+                    <span class="text-sm font-bold block">تحسين الظهور في البحث</span>
+                </div>
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/5 transition-all hover:scale-105 hover:bg-white/10">
+                    <span class="text-4xl block mb-4">🏗️</span>
+                    <span class="text-sm font-bold block">بناء علامة تجارية موثوقة</span>
+                </div>
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/5 transition-all hover:scale-105 hover:bg-white/10">
+                    <span class="text-4xl block mb-4">💰</span>
+                    <span class="text-sm font-bold block">تحقيق عائد استثماري</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black/40 backdrop-blur-3xl py-20 border-t border-white/10 reveal">
+        <div class="container mx-auto px-6 text-center">
+            <div class="mb-8 flex justify-center">
+                <img src="https://i.ibb.co/xKLT4Bgd/file.jpg" alt="Shera3 Logo" class="w-24 h-24 rounded-2xl shadow-xl">
+            </div>
+            <p class="text-2xl font-black text-cyan-400 mb-4 tracking-wider uppercase">shera3 agency</p>
+            <p class="max-w-2xl mx-auto text-slate-400 text-sm leading-relaxed mb-12">
+                تلتزم شركة شراع بتقديم حلول رقمية متكاملة تعتمد على التخطيط الاستراتيجي والتنفيذ الاحترافي، بما يحقق أفضل النتائج لعملائنا داخل المملكة العربية السعودية.
+                <br>
+                <span class="text-cyan-300/60 mt-4 block font-semibold">هذه الخطة قابلة للتطوير والتخصيص وفقًا لمتطلبات شركة أول إعمار وأهدافها التشغيلية.</span>
+            </p>
+            <div class="text-slate-500 text-xs font-bold pt-10 border-t border-white/5">
+                جميع الحقوق محفوظة لدى <span class="text-cyan-400">shera3 agency</span> &copy;
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Stagger child items if they exist
+                    const children = entry.target.querySelectorAll('.stagger-item');
+                    children.forEach((child, index) => {
+                        setTimeout(() => {
+                            child.classList.add('active');
+                        }, index * 100);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Apply observer to all reveal sections and items
+        document.querySelectorAll('.reveal, .stagger-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth Scroll handling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
